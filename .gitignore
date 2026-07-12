@@ -1,0 +1,30 @@
+# gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# eclipse
+.project
+.classpath
+.settings/
+bin/
+
+# idea
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# vscode
+.vscode/
+.factorypath
+
+# macos
+*.DS_Store
+
+# fabric
+run/
+
+# Local-only Axiom jar used for compileOnly/runtime — not redistributable, never commit.
+libs/

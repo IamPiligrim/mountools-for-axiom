@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "mountools_for_axiom",
+  "version": "${version}",
+  "name": "Mountools for Axiom",
+  "description": "Adds custom mountain-generation tools (Conical, Rocky Peak, Volcano, Mesa) to Axiom's building menu, each with its own settings.",
+  "authors": [],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/mountools_for_axiom/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "org.mtools.mountools_for_axiom.client.Mountools_for_axiomDataGenerator"
+    ],
+    "client": [
+      "org.mtools.mountools_for_axiom.client.Mountools_for_axiomClient"
+    ],
+    "main": [
+      "org.mtools.mountools_for_axiom.Mountools_for_axiom"
+    ]
+  },
+  "mixins": [
+    "mountools_for_axiom.mixins.json",
+    {
+      "config": "mountools_for_axiom.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  },
+  "recommends": {
+    "axiom": "*"
+  }
+}

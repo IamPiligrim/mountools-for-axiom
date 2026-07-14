@@ -37,7 +37,7 @@ The first four are small subclasses of `AbstractMountainTool` that each define o
 
 ## 🎮 Requirements
 
-- 🧵 **Minecraft** `1.21.11`
+- 🧵 **Minecraft** `1.21.9-1.21.11`
 - ☕ **Java** `21`
 - 🧩 **Fabric Loader** `0.19.3+` and **Fabric API** `0.141.4`
 - 🪄 **Axiom** `5.4.2` *(recommended — the tools only appear when Axiom is present)*

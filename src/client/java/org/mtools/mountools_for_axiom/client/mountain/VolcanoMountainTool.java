@@ -1,8 +1,8 @@
 package org.mtools.mountools_for_axiom.client.mountain;
 
 import imgui.moulberry92.ImGui;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.Blocks;
 
 /** A cone with a lava-filled crater carved into its peak. */
 public class VolcanoMountainTool extends AbstractMountainTool {
@@ -12,10 +12,10 @@ public class VolcanoMountainTool extends AbstractMountainTool {
     private final boolean[] lavaEnabled = {true};
     private final float[] lavaFillFraction = {0.6f};
 
-    private final BlockSlot lavaBlock = new BlockSlot(Blocks.LAVA.getDefaultState());
-    private final BlockSlot glowBlock = new BlockSlot(Blocks.MAGMA_BLOCK.getDefaultState());
-    private final BlockSlot rockMain = new BlockSlot(Blocks.BLACKSTONE.getDefaultState());
-    private final BlockSlot rockAlt = new BlockSlot(Blocks.BASALT.getDefaultState());
+    private final BlockSlot lavaBlock = new BlockSlot(Blocks.LAVA.defaultBlockState());
+    private final BlockSlot glowBlock = new BlockSlot(Blocks.MAGMA_BLOCK.defaultBlockState());
+    private final BlockSlot rockMain = new BlockSlot(Blocks.BLACKSTONE.defaultBlockState());
+    private final BlockSlot rockAlt = new BlockSlot(Blocks.BASALT.defaultBlockState());
 
     @Override
     public String name() {

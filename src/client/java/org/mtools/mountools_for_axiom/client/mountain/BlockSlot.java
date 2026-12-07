@@ -1,7 +1,7 @@
 package org.mtools.mountools_for_axiom.client.mountain;
 
 import imgui.moulberry92.type.ImInt;
-import net.minecraft.block.BlockState;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * One user-selectable block in a tool's palette: a labelled ImGui combo backed by an index into

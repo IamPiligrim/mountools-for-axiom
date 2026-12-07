@@ -2,19 +2,17 @@ package org.mtools.mountools_for_axiom.client.mountain;
 
 import com.moulberry.axiomclientapi.CustomTool;
 import com.moulberry.axiomclientapi.Effects;
+import com.moulberry.axiomclientapi.IAxiomWorldRenderContext;
 import com.moulberry.axiomclientapi.regions.BlockRegion;
 import com.moulberry.axiomclientapi.regions.BooleanRegion;
 import imgui.moulberry92.ImGui;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.client.render.Camera;
-import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.hit.HitResult;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.util.math.Vec3d;
-import org.joml.Matrix4f;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import org.mtools.mountools_for_axiom.client.AxiomIntegration;
 
 import java.util.ArrayList;
@@ -50,9 +48,9 @@ public class MetaballMountainTool implements CustomTool {
     private final boolean[] snowCap = {false};
     private final float[] snowFraction = {0.2f};
 
-    private final BlockSlot surfaceBlock = new BlockSlot(Blocks.GRASS_BLOCK.getDefaultState());
-    private final BlockSlot interiorBlock = new BlockSlot(Blocks.STONE.getDefaultState());
-    private final BlockSlot snowBlock = new BlockSlot(Blocks.SNOW_BLOCK.getDefaultState());
+    private final BlockSlot surfaceBlock = new BlockSlot(Blocks.GRASS_BLOCK.defaultBlockState());
+    private final BlockSlot interiorBlock = new BlockSlot(Blocks.STONE.defaultBlockState());
+    private final BlockSlot snowBlock = new BlockSlot(Blocks.SNOW_BLOCK.defaultBlockState());
 
     private BooleanRegion previewRegion;
     private boolean previewDirty = true;
@@ -78,7 +76,7 @@ public class MetaballMountainTool implements CustomTool {
         if (hit == null || hit.getType() != HitResult.Type.BLOCK) {
             return false;
         }
-        BlockPos pos = hit.getSide() == Direction.UP ? hit.getBlockPos().up() : hit.getBlockPos();
+        BlockPos pos = hit.getDirection() == Direction.UP ? hit.getBlockPos().above() : hit.getBlockPos();
         balls.add(new Ball(pos.getX(), pos.getY(), pos.getZ(), ballRadius[0]));
         previewDirty = true;
         return true;
@@ -124,7 +122,7 @@ public class MetaballMountainTool implements CustomTool {
     }
 
     @Override
-    public void render(Camera camera, float partialTick, long nanos, MatrixStack matrices, Matrix4f projectionMatrix) {
+    public void render(IAxiomWorldRenderContext context) {
         if (balls.isEmpty()) {
             return;
         }
@@ -134,7 +132,7 @@ public class MetaballMountainTool implements CustomTool {
         if (previewRegion != null) {
             // Region holds absolute world coordinates; Axiom subtracts the camera internally, so the
             // extra offset must be zero (see AbstractMountainTool for the same gotcha).
-            previewRegion.render(camera, Vec3d.ZERO, matrices, projectionMatrix, nanos, Effects.OUTLINE);
+            previewRegion.render(context, Vec3.ZERO, Effects.OUTLINE);
         }
     }
 

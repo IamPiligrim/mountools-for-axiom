@@ -1,8 +1,8 @@
 package org.mtools.mountools_for_axiom.client.mountain;
 
 import imgui.moulberry92.ImGui;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.Blocks;
 
 /** A flat-topped plateau with banded terracotta cliffs, in the style of a mesa biome. */
 public class MesaMountainTool extends AbstractMountainTool {
@@ -10,14 +10,14 @@ public class MesaMountainTool extends AbstractMountainTool {
     private final float[] plateauEdgeFraction = {0.15f};
     private final int[] bandThickness = {4};
 
-    private final BlockSlot topBlock = new BlockSlot(Blocks.RED_SAND.getDefaultState());
+    private final BlockSlot topBlock = new BlockSlot(Blocks.RED_SAND.defaultBlockState());
     private final BlockSlot[] bandPalette = {
-            new BlockSlot(Blocks.TERRACOTTA.getDefaultState()),
-            new BlockSlot(Blocks.ORANGE_TERRACOTTA.getDefaultState()),
-            new BlockSlot(Blocks.RED_TERRACOTTA.getDefaultState()),
-            new BlockSlot(Blocks.BROWN_TERRACOTTA.getDefaultState()),
-            new BlockSlot(Blocks.YELLOW_TERRACOTTA.getDefaultState()),
-            new BlockSlot(Blocks.WHITE_TERRACOTTA.getDefaultState())
+            new BlockSlot(Blocks.TERRACOTTA.defaultBlockState()),
+            new BlockSlot(BlockChoices.byId("orange_terracotta").defaultBlockState()),
+            new BlockSlot(BlockChoices.byId("red_terracotta").defaultBlockState()),
+            new BlockSlot(BlockChoices.byId("brown_terracotta").defaultBlockState()),
+            new BlockSlot(BlockChoices.byId("yellow_terracotta").defaultBlockState()),
+            new BlockSlot(BlockChoices.byId("white_terracotta").defaultBlockState())
     };
 
     @Override

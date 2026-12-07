@@ -1,7 +1,7 @@
 package org.mtools.mountools_for_axiom.client.mountain;
 
 import imgui.moulberry92.ImGui;
-import net.minecraft.block.Blocks;
+import net.minecraft.world.level.block.Blocks;
 
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -15,7 +15,7 @@ public class MountainSettings {
     public final int[] seed = {ThreadLocalRandom.current().nextInt(1_000_000)};
     public final boolean[] snowCap = {true};
     public final float[] snowFraction = {0.25f};
-    public final BlockSlot snowBlock = new BlockSlot(Blocks.SNOW_BLOCK.getDefaultState());
+    public final BlockSlot snowBlock = new BlockSlot(Blocks.SNOW_BLOCK.defaultBlockState());
 
     /**
      * Renders the sliders shared by all mountain tools. Returns true if any value changed,

@@ -2,8 +2,13 @@ package org.mtools.mountools_for_axiom.client.mountain;
 
 import imgui.moulberry92.ImGui;
 import imgui.moulberry92.type.ImInt;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +19,8 @@ import java.util.List;
  * default {@link BlockSlot} always resolves to the right entry.
  */
 public final class BlockChoices {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger("mountools_for_axiom");
 
     private static final BlockState[] STATES;
     private static final String[] NAMES;
@@ -64,11 +71,11 @@ public final class BlockChoices {
 
         // Terracotta
         add(states, names, "Terracotta", Blocks.TERRACOTTA);
-        add(states, names, "White Terracotta", Blocks.WHITE_TERRACOTTA);
-        add(states, names, "Orange Terracotta", Blocks.ORANGE_TERRACOTTA);
-        add(states, names, "Yellow Terracotta", Blocks.YELLOW_TERRACOTTA);
-        add(states, names, "Red Terracotta", Blocks.RED_TERRACOTTA);
-        add(states, names, "Brown Terracotta", Blocks.BROWN_TERRACOTTA);
+        add(states, names, "White Terracotta", byId("white_terracotta"));
+        add(states, names, "Orange Terracotta", byId("orange_terracotta"));
+        add(states, names, "Yellow Terracotta", byId("yellow_terracotta"));
+        add(states, names, "Red Terracotta", byId("red_terracotta"));
+        add(states, names, "Brown Terracotta", byId("brown_terracotta"));
 
         // Hot / nether
         add(states, names, "Netherrack", Blocks.NETHERRACK);
@@ -82,9 +89,29 @@ public final class BlockChoices {
     private BlockChoices() {
     }
 
-    private static void add(List<BlockState> states, List<String> names, String name, net.minecraft.block.Block block) {
-        states.add(block.getDefaultState());
+    private static void add(List<BlockState> states, List<String> names, String name, Block block) {
+        states.add(block.defaultBlockState());
         names.add(name);
+    }
+
+    /**
+     * The vanilla block with the given registry path (e.g. {@code "red_terracotta"}), looked up by id
+     * instead of through a {@link Blocks} constant.
+     *
+     * <p>Use this for any block whose constant is not present in every supported Minecraft version.
+     * The five dyed terracotta constants ({@code Blocks.RED_TERRACOTTA}, ...) exist in 26.1 but were
+     * folded into {@code Blocks.DYED_TERRACOTTA} in 26.2, so a direct reference compiled against one
+     * of them throws {@link NoSuchFieldError} on the other. Registry ids stay the same, which is
+     * what lets a single jar run on 26.1, 26.2 and 26.3.
+     *
+     * <p>Falls back to plain terracotta (with a warning) if the id is unknown, rather than
+     * silently placing air.
+     */
+    public static Block byId(String path) {
+        return BuiltInRegistries.BLOCK.getOptional(Identifier.withDefaultNamespace(path)).orElseGet(() -> {
+            LOGGER.warn("Unknown block 'minecraft:{}', using terracotta instead.", path);
+            return Blocks.TERRACOTTA;
+        });
     }
 
     /** Renders a block-picker combo bound to {@code index}; returns true if the selection changed. */

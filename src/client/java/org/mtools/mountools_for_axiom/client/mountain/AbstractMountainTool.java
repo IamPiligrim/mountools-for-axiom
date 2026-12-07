@@ -2,18 +2,16 @@ package org.mtools.mountools_for_axiom.client.mountain;
 
 import com.moulberry.axiomclientapi.CustomTool;
 import com.moulberry.axiomclientapi.Effects;
+import com.moulberry.axiomclientapi.IAxiomWorldRenderContext;
 import imgui.moulberry92.ImGui;
 import com.moulberry.axiomclientapi.regions.BlockRegion;
 import com.moulberry.axiomclientapi.regions.BooleanRegion;
-import net.minecraft.block.BlockState;
-import net.minecraft.client.render.Camera;
-import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.hit.HitResult;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.util.math.Vec3d;
-import org.joml.Matrix4f;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import org.mtools.mountools_for_axiom.client.AxiomIntegration;
 
 /**
@@ -48,7 +46,7 @@ public abstract class AbstractMountainTool implements CustomTool {
             return false;
         }
         BlockPos hitPos = hit.getBlockPos();
-        this.anchor = hit.getSide() == Direction.UP ? hitPos.up() : hitPos;
+        this.anchor = hit.getDirection() == Direction.UP ? hitPos.above() : hitPos;
         this.previewDirty = true;
         return true;
     }
@@ -94,7 +92,7 @@ public abstract class AbstractMountainTool implements CustomTool {
     }
 
     @Override
-    public void render(Camera camera, float partialTick, long nanos, MatrixStack matrices, Matrix4f projectionMatrix) {
+    public void render(IAxiomWorldRenderContext context) {
         if (anchor == null) {
             return;
         }
@@ -105,7 +103,7 @@ public abstract class AbstractMountainTool implements CustomTool {
             // The region stores absolute world coordinates, so no extra offset is applied here:
             // Axiom already subtracts the camera position internally. Passing the camera position
             // (as looked correct at a glance) cancels that out and pushes the preview off-screen.
-            previewRegion.render(camera, Vec3d.ZERO, matrices, projectionMatrix, nanos, Effects.OUTLINE);
+            previewRegion.render(context, Vec3.ZERO, Effects.OUTLINE);
         }
     }
 

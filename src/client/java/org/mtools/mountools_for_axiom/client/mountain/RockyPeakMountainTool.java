@@ -1,8 +1,8 @@
 package org.mtools.mountools_for_axiom.client.mountain;
 
 import imgui.moulberry92.ImGui;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.Blocks;
 
 /** A jagged, terraced peak with cliff-like rock bands. */
 public class RockyPeakMountainTool extends AbstractMountainTool {
@@ -10,10 +10,10 @@ public class RockyPeakMountainTool extends AbstractMountainTool {
     private final int[] terraceSteps = {5};
 
     private final BlockSlot[] rockPalette = {
-            new BlockSlot(Blocks.STONE.getDefaultState()),
-            new BlockSlot(Blocks.COBBLESTONE.getDefaultState()),
-            new BlockSlot(Blocks.ANDESITE.getDefaultState()),
-            new BlockSlot(Blocks.GRAVEL.getDefaultState())
+            new BlockSlot(Blocks.STONE.defaultBlockState()),
+            new BlockSlot(Blocks.COBBLESTONE.defaultBlockState()),
+            new BlockSlot(Blocks.ANDESITE.defaultBlockState()),
+            new BlockSlot(Blocks.GRAVEL.defaultBlockState())
     };
 
     @Override

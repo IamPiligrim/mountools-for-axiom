@@ -1,17 +1,17 @@
 package org.mtools.mountools_for_axiom.client.mountain;
 
 import imgui.moulberry92.ImGui;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.Blocks;
 
 /** A smooth, rounded natural-looking peak. */
 public class ConicalMountainTool extends AbstractMountainTool {
 
     private final int[] smoothingOctaves = {2};
 
-    private final BlockSlot topBlock = new BlockSlot(Blocks.GRASS_BLOCK.getDefaultState());
-    private final BlockSlot soilBlock = new BlockSlot(Blocks.DIRT.getDefaultState());
-    private final BlockSlot baseBlock = new BlockSlot(Blocks.STONE.getDefaultState());
+    private final BlockSlot topBlock = new BlockSlot(Blocks.GRASS_BLOCK.defaultBlockState());
+    private final BlockSlot soilBlock = new BlockSlot(Blocks.DIRT.defaultBlockState());
+    private final BlockSlot baseBlock = new BlockSlot(Blocks.STONE.defaultBlockState());
 
     @Override
     public String name() {

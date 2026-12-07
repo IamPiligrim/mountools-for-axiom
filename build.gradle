@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.17-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
     id 'maven-publish'
 }
 
@@ -44,36 +44,38 @@ repositories {
 dependencies {
     // To change the versions see the gradle.properties file
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    // Minecraft 26.x ships unobfuscated, so there are no mappings and no mod* configurations:
+    // everything is a plain dependency and the code uses Mojang's own names.
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
     // Axiom: only needed to compile against and to test with in the dev client - never bundled
     // into our own jar and not a hard dependency for players (checked for at runtime instead).
-    // Axiom nests its small addon-api jar inside its own jar (Fabric jar-in-jar); Loom doesn't
+    // Axiom nests its small addon-api jar inside its own jar (Fabric jar-in-jar); Gradle doesn't
     // unpack that automatically for a flatDir dependency, so it's extracted separately (see
-    // libs/README.md) and added as its own mod dependency so Loom still remaps its Minecraft
-    // type references (BlockState, BlockPos, ...) to this project's mappings.
-    modCompileOnly "axiom:axiomclientapi:${project.axiom_clientapi_version}"
-    modCompileOnly "axiom:axiom:${project.axiom_version}"
-    modLocalRuntime "axiom:axiom:${project.axiom_version}"
+    // README.md) and added as its own dependency.
+    compileOnly "axiom:axiomclientapi:${project.axiom_clientapi_version}"
+    compileOnly "axiom:axiom:${project.axiom_version}"
+    localRuntime "axiom:axiom:${project.axiom_version}"
 }
 
 processResources {
     inputs.property "version", project.version
     inputs.property "minecraft_version", project.minecraft_version
     inputs.property "loader_version", project.loader_version
+    inputs.property "minecraft_supported", project.minecraft_supported
     filteringCharset "UTF-8"
 
     filesMatching("fabric.mod.json") {
         expand "version": project.version,
                 "minecraft_version": project.minecraft_version,
+                "minecraft_supported": project.minecraft_supported,
                 "loader_version": project.loader_version
     }
 }
 
-def targetJavaVersion = 21
+def targetJavaVersion = 25
 tasks.withType(JavaCompile).configureEach {
     // ensure that the encoding is set to UTF-8, no matter what the system default is
     // this fixes some edge cases with special characters not displaying correctly

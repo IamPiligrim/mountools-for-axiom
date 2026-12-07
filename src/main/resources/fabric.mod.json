@@ -30,7 +30,8 @@
   "depends": {
     "fabricloader": ">=${loader_version}",
     "fabric-api": "*",
-    "minecraft": "${minecraft_version}"
+    "minecraft": "${minecraft_supported}",
+    "java": ">=25"
   },
   "recommends": {
     "axiom": "*"

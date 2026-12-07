@@ -37,16 +37,18 @@ The first four are small subclasses of `AbstractMountainTool` that each define o
 
 ## 🎮 Requirements
 
-- 🧵 **Minecraft** `1.21.9-1.21.11`
-- ☕ **Java** `21`
-- 🧩 **Fabric Loader** `0.19.3+` and **Fabric API** `0.141.4`
-- 🪄 **Axiom** `5.4.2` *(recommended — the tools only appear when Axiom is present)*
+- 🧵 **Minecraft** `26.1` – `26.3` *(one jar covers 26.1.x, 26.2.x and 26.3.x)*
+- ☕ **Java** `25`
+- 🧩 **Fabric Loader** `0.20.1+` and a matching **Fabric API**
+- 🪄 **Axiom** `6.x` *(recommended — the tools only appear when Axiom is present; use the Axiom build that matches your Minecraft version, tested with `6.1.5`)*
+
+> ℹ️ Minecraft 26.x ships unobfuscated, so the code uses Mojang's own class names and there are no mappings to maintain.
 
 ---
 
 ## 🔨 Building
 
-This project uses **Fabric Loom** (Gradle). ⚠️ There is **no Gradle wrapper** checked in, so use a system-installed Gradle:
+This project uses **Fabric Loom** (Gradle). ⚠️ There is **no Gradle wrapper jar** checked in, so use a system-installed **Gradle 9.8+** running on **JDK 25**:
 
 ```bash
 gradle build       # compile and build the mod jar
@@ -56,7 +58,31 @@ gradle runDatagen  # run the Fabric data generator
 gradle genSources  # decompile/attach Minecraft sources for IDE navigation
 ```
 
-> 📦 **Before building**, provide the local Axiom jars — they are **not redistributed** with this repo (Axiom is closed-source, "All Rights Reserved"). See [`libs/README.md`](libs/README.md) for how to obtain and extract them (`libs/axiom-<version>.jar` and the nested `libs/axiomclientapi-<version>.jar`). Without them, `src/client` won't compile.
+### 🪄 Providing Axiom
+
+Axiom is closed-source ("All Rights Reserved"), so its jars are **not redistributed** with this repo (`libs/` is git-ignored). Before building, drop two files into `libs/`:
+
+1. The Axiom jar built for your target Minecraft version, renamed to `libs/axiom-<version>.jar` (e.g. `libs/axiom-6.1.5.jar`). Axiom ships a separate build per Minecraft version.
+2. The addon-api jar that Axiom nests inside itself, extracted as `libs/axiomclientapi-<api-version>.jar`:
+
+```bash
+unzip -p libs/axiom-6.1.5.jar META-INF/jars/axiomclientapi-unobf.jar > libs/axiomclientapi-1.0.91.jar
+# the <api-version> is the "version" field of that nested jar's fabric.mod.json:
+unzip -p libs/axiomclientapi-1.0.91.jar fabric.mod.json | grep '"version"'
+```
+
+Then make `axiom_version` / `axiom_clientapi_version` in `gradle.properties` match the file names. `gradle runClient` loads that jar as a mod (via `fabric.addMods`), so the dev client matches the Minecraft version you configured.
+
+### 🧪 One jar, three Minecraft versions
+
+The jar is built once and declares `minecraft: >=26.1 <26.4`. The dev environment targets one version (`minecraft_version` in `gradle.properties`, currently `26.3`), but you can compile or run against another to check compatibility. Axiom's client API is identical across its 26.1, 26.2 and 26.3 builds, and the compiled classes come out byte-for-byte the same. Example for 26.1.2 (with that Axiom build saved as `libs/axiom-6.1.5-mc26.1.jar`):
+
+```bash
+gradle runClient -Pminecraft_version=26.1.2 -Pfabric_version=0.155.4+26.1.2 \
+       -Paxiom_version=6.1.5-mc26.1 -Paxiom_clientapi_version=1.0.38
+```
+
+Avoid referencing `Blocks` constants that differ between 26.1 and 26.2+ (e.g. the dyed terracotta blocks); use `BlockChoices.byId("red_terracotta")` instead, which resolves by registry id.
 
 ---
 

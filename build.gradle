@@ -13,6 +13,17 @@ base {
 loom {
     splitEnvironmentSourceSets()
 
+    runs {
+        client {
+            // Axiom is a fat jar that bundles libraries (gson, log4j, ...). Put on the dev classpath,
+            // Fabric Loader mistakes it for a game library instead of a mod ("axiom requires
+            // fabricloader / fabric-api, which is missing"). Handing it over via fabric.addMods loads
+            // it as a regular mod, exactly like dropping it into a mods folder. It stays client-only
+            // and is never bundled into our own jar.
+            property "fabric.addMods", file("libs/axiom-${project.axiom_version}.jar").absolutePath
+        }
+    }
+
     mods {
         "mountools_for_axiom" {
             sourceSet sourceSets.main
@@ -57,7 +68,6 @@ dependencies {
     // README.md) and added as its own dependency.
     compileOnly "axiom:axiomclientapi:${project.axiom_clientapi_version}"
     compileOnly "axiom:axiom:${project.axiom_version}"
-    localRuntime "axiom:axiom:${project.axiom_version}"
 }
 
 processResources {
